@@ -1,0 +1,452 @@
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 99.4vw;
+  z-index: 1003;
+  margin: 0;
+  height: 70px; /* Ensure this is the total height including content and internal padding */
+  padding: 0; /* Remove padding if you want direct height control */
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.04);
+}
+
+/* Desktop checkout icon - always visible */
+.checkout-icon {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1004;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cart-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.checkout-icon:hover {
+  transform: scale(1.1);
+}
+
+.checkout-icon:hover .cart-icon {
+  opacity: 0.8;
+}
+
+/* Remove this if present */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  margin-right: 0;
+  height: 25vh; /* Adjust logo size for desktop */
+  width: 15vw; /* Maintain aspect ratio */
+   /* Limit max width for larger screens */
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  margin-right: 0;
+  height: 25vh; /* Match logo height */
+  width: 15vw; /* Match logo width */
+  text-decoration: none; /* Remove any underline from the link */
+}
+
+/* Add padding to your main content so it doesn't hide under the header */
+body, .app-content, .main-content {
+  padding-top: 60px; /* Reduce to match new header height */
+}
+
+/* Update your .banner styles */
+.banner {
+  object-fit:cover; /* Keeps the image covering the area, cropping as needed */
+  width: 100%; /* Make the image span the full width of its container */ /* Make the image span the full height of its container */
+  height: 100%; /* Make the image span the full height of its container */
+  display: block;
+  z-index: 1003; /* Ensure this z-index is lower than the header if the header is fixed and should be on top */   
+  object-position: 5% 47%;             /* Better yet, move z-index: -1000 to .banner-container and remove from .banner */
+}
+
+.banner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 99.2vw;
+  max-width: 100vw;
+  height: 590px; /* Keep this height as it defines the banner's visual space */
+  margin: 0;
+  background-color: #ffffff;
+  left: 50%;
+  right: 50%;
+  transform: translateX(-50%);
+  overflow: hidden; /* Important for cropping with object-fit */
+  border-radius: 0;
+  margin-bottom: 0;       /* Remove gap below header */
+  margin-top: 0;
+  z-index: -1000; /* This z-index is correct for placing the banner behind the header */
+}
+
+.navbar {
+  /* Use flexbox to align items in a row */
+  display: flex;
+  justify-content:flex-start;/* Center the navigation items horizontally */
+  align-items:center;/* Vertically align items */
+  width: 100%; /* Take full width of the header */
+  margin-top: 40px; /* Add some space below the logo if needed */
+  margin-left: 7vw; /* Adjust this if you want to position it differently */
+}
+
+.navbar ul {
+  display: flex; /* Make the list items display in a row */
+  list-style: none; /* Remove bullet points */
+  padding: 0;
+  margin: 0;
+}
+
+.navbar .nav-links li {
+  margin: 0 15px; /* Spacing between list items */
+  /* Remove color, font-weight, padding, position, etc. from here.
+     These properties belong on the <a> tag (rendered by NavLink). */
+}
+
+
+/* Base styles for ALL navigation links (<a> tags rendered by NavLink) */
+.navbar .nav-links li a {
+  text-decoration: none; /* Removes the default browser underline */
+  color: #555; /* Default link color */
+  font-weight: 500;
+  padding: 5px 0; /* Provides clickable area and visual padding */
+  position: relative; /* Essential for positioning the ::after pseudo-element */
+  display: block; /* Makes the padding effectively part of the clickable area */
+  font-size: 14.7px; /* Apply base font size here */
+}
+
+/* Underline effect for hover */
+.navbar .nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0; /* Starts with no width */
+  height: 2px;
+  background: #555;
+  bottom: 0;
+  left: 0;
+  transition: width 0.3s ease;
+  -webkit-transition: width 0.3s ease;
+}
+
+.navbar .nav-links li a:hover::after {
+  width: 100%; /* Expands on hover */
+  background: #000;
+}
+
+/* Style for the ACTIVE (current page) link */
+.navbar .nav-links li .active-nav-link {
+  color: #000; /* Change color for active link, e.g., to black */
+}
+
+.navbar .nav-links li .active-nav-link::after {
+  content: ''; /* Ensure content is present */
+  width: 100%; /* Make the underline visible immediately for active link */
+  background: #000; /* Color of the underline for active link */
+}
+
+
+
+/* Add this to the end of your NavBar.css for responsive/mobile support */
+
+@media (max-width: 1024px) {
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background-color: #ffffff;
+    z-index: 2100; /* Higher than .side-navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body,
+  .app-content,
+  .main-content {
+    padding-top: 48px;    /* Match the new header height */
+  }
+}
+
+/* Mobile nav is activated below 1024px. The desktop nav hides on smaller screens. */
+@media (max-width: 1024px) {
+  /* Desktop nav remains visible on larger screens */
+  .desktop-nav {
+    display: none;
+  }
+  /* Mobile specific adjustments */
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    top: 8px;
+    left: 18px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    z-index: 2100;
+    cursor: pointer;
+    padding: 0;
+  }
+  /* Checkout icon */
+.checkout-icon {
+  position: fixed;
+  top: 8px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  z-index: 2100;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.cart-icon {
+  width: 24px;
+  height: 24px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.checkout-icon:hover {
+  transform: scale(1.1);
+}
+
+.checkout-icon:hover .cart-icon {
+  color: #000;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #dc2626;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 1005;
+}
+
+/* Hamburger lines */
+  .nav-toggle .bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 6px auto;
+    background-color: #444;
+    transition: 0.3s;
+    border-radius: 2px;
+  }
+  /* Animate to X when nav is open */
+  .nav-toggle.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .nav-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  .side-navbar {
+    position: fixed;
+    top: 48px;           /* Start below the header */
+    left: 0;
+    width: 90vw;
+    height: calc(100vh - 48px); /* Fill below the header */
+    background: #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+  }
+  .side-navbar.open {
+    transform: translateX(0);
+  }
+  .side-navbar ul {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    margin-top: 30px;
+  }
+  .side-navbar li {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 18px !important;
+    text-align: left;
+    font-weight: 500;
+  }
+  .side-navbar li:last-child {
+    border-bottom: none;
+  }
+  .side-navbar a {
+    color: #222;
+    text-decoration: none;
+    width: 100%;
+    display: block;
+    font-weight: normal;
+    letter-spacing: 0.02em;
+  }
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 900;
+  }
+
+  .active-side-link {
+    color: #000;
+    font-weight: bold;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    display: block;
+    border-bottom: 1px dotted #000;
+    width: 30% !important; /* Ensure the active link has a visible underline */
+  }
+}
+
+/* Hide mobile nav elements on larger screens */
+@media (min-width: 1025px) {
+  .nav-toggle,
+  .side-navbar,
+  .nav-backdrop {
+    display: none;
+  }
+
+  .checkout-icon {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1004;
+  }
+
+  .cart-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #dc2626;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    z-index: 1005;
+  }
+}
+
+/* Optional: Hide desktop nav on very small screens if desired */
+@media (max-width: 600px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: center;
+    padding: 0;           /* Remove extra padding */
+    width: 100vw;
+    min-width: 0;
+    height: 48px;         /* Match header height */
+  }
+  .logo {
+    width: 40vw !important;
+    height: 40vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 auto;
+    display: block;
+    object-fit: contain;
+    margin-top: 15px !important; /* Adjust logo margin for mobile */
+  }
+  .nav-links {
+    flex-direction: row;
+    justify-content: center;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-links li {
+    margin: 0 6px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  header,
+  header.open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background-color: #ffffff;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+  }
+}

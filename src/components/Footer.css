@@ -1,0 +1,302 @@
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-container {
+  display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+  padding: 0; /* remove horizontal padding so borders go edge to edge */
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  width: 100vw; /* stretch container to full viewport width */
+  height: 50vh !important;
+  margin: 0; /* remove auto margin so borders go edge to edge */
+  margin-top: 10px;
+  right: 0 !important;
+}
+
+.footer-container a{
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    white-space: nowrap; /* prevent link/heading text from wrapping and use ellipsis if too long */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.footer-links-container {
+ 
+  margin-left: 4vw;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    margin-left: 0; /* remove large left offset so grid places it correctly */
+    justify-self: start; /* align to left column */
+}
+
+.footer-links h2{
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    white-space: nowrap; /* prevent link/heading text from wrapping and use ellipsis if too long */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-container {
+    margin-right: 45vw;
+}
+
+.info{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    justify-self: end; /* align to right column */
+}
+
+.info h2{
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    white-space: nowrap; /* prevent link/heading text from wrapping and use ellipsis if too long */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.footer-text {
+    font-size: 10px;
+    color: #555;
+    text-align: center;
+    margin: 0;
+    margin-top: 5px;
+}
+
+.footer-drawing-container {
+  grid-column: span 1 / span 1;
+}
+
+.footer-drawing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem; /* tighter gap */
+  margin: 0;
+  justify-self: center; /* ensure drawing sits in the center column */
+  width: 100%;
+  max-width: 220px; /* limit width so center column stays small */
+}
+
+.footer-drawing img {
+  width: 150px; /* smaller image */
+  height: auto;
+  display: block;
+  margin: 0 auto; /* center image horizontally */
+  position: static;
+}
+
+.mailing-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  grid-column: span 3 / span 3;
+  margin-bottom: 15vh;
+}
+
+.mailing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+  width: 100%;
+}
+
+.mailing-input-wrapper {
+  display: flex;
+  gap: 0;
+}
+
+.mailing-form input[type="email"],
+.mailing-form textarea {
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    width: 160px; /* smaller input */
+    font-size: 0.95rem;
+}
+
+.mail-box {
+  background: #ffffff;
+  color: #555;
+}
+
+.mailing-form input.mail-box {
+  border: 0.5px solid #555 !important;
+  border-right: none !important;
+  border-radius: 1px !important;
+}
+
+.mail-submit {
+    padding: 0.35rem 0.8rem; /* smaller button */
+    background: #ffffff;
+    color: #555;
+    border: none;
+    border-radius: 1px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    border-right: #555 0.5px solid !important;
+    border-top: #555 0.5px solid !important;
+    border-bottom: #555 0.5px solid !important;
+}
+
+.sr-only {
+    color: black;
+    font-size: 18.6px;
+}
+
+
+@media (max-width: 576px) {
+  footer {
+    width: 100vw;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* two-column grid on small screens with increased column gap */
+  .footer-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+    column-gap: 2rem;   /* <-- bigger gap between footer-links (left) and info (right) */
+    row-gap: 0.75rem;
+    padding: 0 1rem;
+    max-width: 100%;
+    align-items: start;
+  }
+
+  .footer-links-container {
+    grid-column: 1 / 2;
+    width: 100%;
+  }
+
+  .info-container {
+    grid-column: 2 / 3;
+    width: 100%;
+    margin-right: -120px;
+    padding-left: 0;
+  }
+
+  .footer-links,
+  .info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+    padding-left: 0.25rem;
+  }
+
+  .footer-links h2,
+  .info h2 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    white-space: normal;
+    text-overflow: unset;
+  }
+
+  .footer-text {
+    font-size: 10px;
+    color: #555;
+    text-align: center;
+    margin: 0;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  /* drawing centered and spanning both columns */
+  .footer-drawing-container {
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  .footer-drawing {
+    max-width: 220px;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .footer-drawing img {
+    width: 130px;
+    height: auto;
+    display: block;
+    margin-top: -50px;
+  }
+
+  /* mailing form spans both columns and is centered */
+  .mailing-container {
+    grid-column: 1 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    margin: 0 0 20px;
+  }
+
+  /* Make the form noticeably smaller */
+  .mailing-form {
+    width: 100%;
+    max-width: 300px; /* <-- smaller overall form */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .mailing-input-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 250px; /* <-- input wrapper width */
+  }
+
+  /* smaller input, leaving space for submit button */
+  .mailing-form input[type="email"],
+  .mailing-form textarea {
+    width: calc(100% - 44px); /* leave room for button */
+    max-width: 220px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .mail-submit {
+    padding: 0.35rem 0.6rem;
+    height: 36px;
+    min-width: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
